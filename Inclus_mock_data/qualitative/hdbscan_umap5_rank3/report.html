@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Config #3 — Inclus_mock_data — Semantic Risk Clustering</title>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f5f5; color: #222; line-height: 1.6;
+}
+a { color: #2f4f8f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #eef; border-radius: 3px; padding: 1px 5px; font-size: 0.88rem; }
+
+/* ── Nav bar ── */
+.topnav {
+  background: #2f4f8f; color: #fff; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 48px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.topnav .site-title { font-weight: 700; font-size: 1rem; color: #fff; white-space: nowrap; }
+.topnav .site-title a { color: #fff; }
+.breadcrumb { font-size: 0.82rem; color: rgba(255,255,255,0.8); }
+.breadcrumb a { color: rgba(255,255,255,0.85); }
+.breadcrumb span { color: #fff; font-weight: 600; }
+
+/* ── Container ── */
+.container { max-width: 1300px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* ── Typography ── */
+h1 { font-size: 1.7rem; margin-bottom: 6px; color: #1a1a2e; }
+h2 { font-size: 1.2rem; margin: 36px 0 14px; color: #1a1a2e;
+     border-bottom: 2px solid #ddd; padding-bottom: 6px; }
+h3 { font-size: 1rem; margin-bottom: 8px; color: #2f4f8f; }
+p  { margin-bottom: 8px; font-size: 0.95rem; }
+.meta { color: #666; font-size: 0.85rem; margin-bottom: 28px; }
+
+/* ── Cards ── */
+.card {
+  background: #ffffff; border-radius: 8px; padding: 18px 22px;
+  margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin-top: 8px;
+}
+.card-link {
+  background: #ffffff; border-radius: 8px; padding: 20px 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  border-left: 4px solid #2f4f8f;
+  display: block; transition: box-shadow 0.15s;
+}
+.card-link:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.13); text-decoration: none; }
+.card-link h3 { margin-bottom: 6px; }
+.card-link p  { font-size: 0.88rem; color: #555; margin: 0; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 4px; }
+th { background: #2f4f8f; color: #fff; text-align: left; padding: 8px 10px; }
+td { padding: 7px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* ── Details / collapsible ── */
+details { margin-bottom: 16px; }
+details > summary {
+  cursor: pointer; padding: 12px 16px; background: #ffffff;
+  border-radius: 6px; font-weight: 600; font-size: 0.95rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07); list-style: none;
+  display: flex; align-items: center; gap: 8px;
+  border-left: 4px solid #2f4f8f;
+  user-select: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▶"; font-size: 0.7rem; color: #2f4f8f; transition: transform 0.2s; }
+details[open] > summary::before { transform: rotate(90deg); }
+details > summary:hover { background: #f0f4fb; }
+.details-body { padding: 16px 4px 4px; }
+
+/* ── Button ── */
+.btn {
+  display: inline-block; background: #2f4f8f; color: #fff;
+  padding: 8px 18px; border-radius: 5px; font-size: 0.9rem; font-weight: 600;
+}
+.btn:hover { background: #1e3a6e; text-decoration: none; }
+
+/* ── Qualitative cluster cards ── */
+.card.noise { border-left: 4px solid #aaa; background: #f9f9f9; }
+.card.noise h3 { color: #777; }
+.label { font-size: 0.9rem; color: #555; margin-bottom: 10px; font-style: italic; }
+ul { padding-left: 18px; }
+li { font-size: 0.88rem; margin-bottom: 3px; }
+
+/* ── Single-column card list ── */
+.card-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.card-link--row { border-left: 4px solid #2f4f8f; }
+.card-link--row h3 { margin-bottom: 4px; }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .card-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.3rem; }
+  th, td { padding: 6px 7px; font-size: 0.82rem; }
+  .topnav { padding: 0 14px; }
+}
+
+
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="site-title"><a href="../../../index.html">Semantic Risk Clustering</a></span>
+  <span class="breadcrumb"><a href="../../../index.html">Home</a> › <a href="../../index.html">Inclus_mock_data</a> › <a href="../index.html">Qualitative</a> › <span>Config #3</span></span>
+</nav>
+<div class="container">
+
+<h1>Configuration #3 — Inclus_mock_data</h1>
+<p class="meta"><a href="../index.html">← Qualitative index</a></p>
+
+<h2>Parameters &amp; scores</h2>
+<div class="card"><table><tbody><tr><td><strong>Embedding model</strong></td><td>text-embedding-3-large</td></tr>
+<tr><td><strong>Data variant</strong></td><td>preprocessed</td></tr>
+<tr><td><strong>Algorithm</strong></td><td>hdbscan</td></tr>
+<tr><td><strong>Dim. reduction</strong></td><td>umap</td></tr>
+<tr><td><strong>Components</strong></td><td>5</td></tr>
+<tr><td><strong>Distance metric</strong></td><td>cosine</td></tr>
+<tr><td><strong>UMAP n_neighbors</strong></td><td>15</td></tr>
+<tr><td><strong>UMAP min_dist</strong></td><td>0</td></tr>
+<tr><td><strong>HDBSCAN min_cluster_size</strong></td><td>5</td></tr>
+<tr><td><strong>HDBSCAN min_samples</strong></td><td>10</td></tr>
+<tr><td><strong>Silhouette score</strong></td><td>0.8452</td></tr>
+<tr><td><strong>Davies-Bouldin score</strong></td><td>0.4479</td></tr>
+<tr><td><strong>Calinski-Harabasz score</strong></td><td>193.7860</td></tr>
+<tr><td><strong>Noise ratio</strong></td><td>0.2241</td></tr>
+<tr><td><strong>Clusters found</strong></td><td>3</td></tr>
+</tbody></table></div>
+
+<h2>Visualization</h2>
+<div class="card">
+  <p>Interactive UMAP scatter plot showing how texts are distributed across clusters. Click legend entries to hide/show clusters, double-click to isolate one, scroll to zoom.</p>
+  <p style="margin-top:10px"><a class="btn" href="visualization.html">Open scatter plot →</a></p>
+</div>
+
+<h2>Clusters</h2>
+
+  <div class="card">
+    <h3>Cluster 0 — safety, hr, health, workplace, employee, accidents</h3>
+    <p class="label">14 risks</p>
+    <details><summary>Show risks</summary><ul><li>Health and safety is classified under operational risks. This encompasses risks associated with general employee health and safety. Specific examples include the occurrence of accidents, injuries, or illnesses in the workplace. The HR unit holds responsibility for managing this operational risk.</li>
+<li>Loss of key personnel is classified under strategic risks. This involves assessing the potential impact of the loss of key personnel on operations and the development of strategies to mitigate this risk. The HR unit manages this risk, which can be caused by voluntary resignation due to better opportunities or dissatisfaction, unexpected illness or death, retirement without succession planning, competitive poaching by rival companies, organizational restructuring leading to role redundancy, inadequate employee engagement and motivation, lack of career development and training opportunities, poor leadership or management practices, external economic downturns affecting job security, and the failure to recognize and reward key personnel contributions. The related ISO standard is listed as "None of above / Not sure," and the related strategic goal is similarly listed as "None of above".</li>
+<li>Employee turnover is classified under human resources risks. This represents the inherent risk that key employees leave the company. Such departures can result in a significant loss of operational knowledge, skills, and experience. The HR unit is designated as responsible for overseeing this risk.</li>
+<li>Workplace accidents are classified under human resources risks. This represents the risk of accidents or physical injuries occurring in the workplace. These incidents can result in legal liabilities and inflict damage to the company's reputation. The HR unit holds responsibility for managing this health and safety area.</li>
+<li>Skills gap is classified under human resources risks. This addresses the risk that the company lacks the necessary skills and expertise required to achieve its strategic objectives. Failing to bridge this knowledge gap can result in decreased productivity and overall competitiveness. The HR unit is responsible for managing this risk.</li>
+<li>Failure to comply with labor laws is classified under human resources risks. This risk encompasses non-compliance with labor laws, including standard wage and hour regulations. Such compliance failures can directly lead to fines and legal issues. The HR unit is responsible for monitoring and handling this risk.</li>
+<li>Employee health and well-being is classified under human resources risks. This entails the risk associated with neglecting employee health and well-being, which can result in decreased productivity, high absenteeism, and increased healthcare costs. The HR unit is exclusively tasked with managing this risk. The related ISO standard is marked as "None of above / Not sure," and the corresponding strategic goal is noted as "None of above".</li>
+<li>Legal and regulatory non-compliance is classified under operational risks. This involves risks associated with the failure to strictly comply with standing laws and regulations. Such failures can easily lead to regulatory penalties, fines, or formal legal action against the company. The legal unit is responsible for overseeing this compliance risk.</li>
+<li>Talent acquisition and retention is classified under strategic risks. This encompasses the multiple risks associated with attracting and subsequently retaining top talent. The challenge specifically focuses on operating effectively within a highly competitive job market. The HR unit is explicitly responsible for managing this strategic risk.</li>
+<li>Workplace violence is classified under operational risks. This entails severe risks related to incidents of violence or harassment occurring in the workplace. These serious incidents can severely degrade employee safety, trust, and organizational morale. The HR unit holds primary responsibility for managing and mitigating this operational risk.</li>
+<li>Employee turnover is classified under operational risks. This primarily addresses risks related to high rates of routine employee turnover. Abnormally high turnover can lead to a sustained loss of knowledge, severely increased recruitment costs, and critical disruption of standard operations. The HR unit is responsible for addressing and minimizing this operational risk.</li>
+<li>Workplace accidents are classified under health and safety risks. This involves mitigating the risk of physical injuries or dangerous accidents occurring in the workplace. These adverse incidents generally stem directly from unsafe conditions or unregulated work practices. The HR unit is explicitly designated as responsible for managing this safety risk.</li>
+<li>Ergonomic risks are classified under health and safety risks. This involves risks fundamentally tied to poor workplace design and layout. Such systemic design flaws can ultimately lead to debilitating musculoskeletal disorders among the workforce. The HR unit holds primary responsibility for managing this health-oriented risk.</li>
+<li>Fire hazards are classified under health and safety risks. This encompasses critical risks associated with potential fire outbreaks within the workplace. The manufacturing unit is assigned responsibility for overseeing this fundamental safety risk. Its relation to an ISO standard is recorded as "None of above / Not sure," and the related strategic goal is similarly listed as "None of above".</li></ul></details>
+  </div>
+  <div class="card">
+    <h3>Cluster 1 — strategic, involves, related, potential, identification, market</h3>
+    <p class="label">21 risks</p>
+    <details><summary>Show risks</summary><ul><li>Market competition is classified as a strategic risk. This risk involves the analysis of the company's position in the market and the potential impact of new competitors. The management unit holds responsibility for overseeing this area. While its relation to an ISO standard is recorded as "None of above / Not sure," it aligns with the strategic goals of accelerating profitable international growth and strengthening customer experience and brand value.</li>
+<li>Technological changes are classified under strategic risks. This involves the identification of technological advancements that may disrupt the company's business model or operations. The product development unit bears responsibility for managing this risk. Managing this risk directly supports the strategic goal of digital leadership and operational excellence.</li>
+<li>Mergers and acquisitions are classified under strategic risks. This involves the evaluation of potential risks associated with mergers and acquisitions. Such risks explicitly include integration challenges or cultural differences. The finance unit is responsible for this risk, which aligns with the strategic goal of accelerating profitable international growth.</li>
+<li>Disruptive innovation is classified under strategic risks. This encompasses the identification of potential disruptive technologies or business models that may threaten the company's market position. It also requires the development of strategies to adapt or compete. The product development unit oversees this risk, which directly supports the strategic goal of digital leadership and operational excellence.</li>
+<li>Economic downturns are classified under strategic risks. This item requires assessing the potential impact of economic downturns on the company's financial performance. It also evaluates the resulting effects on the company's ability to meet its financial obligations.</li>
+<li>Failure to meet strategic objectives is classified under strategic risks. This item involves the critical identification of potential risks to the company's ability to meet its strategic objectives. It also demands the development of strategic plans to manage or mitigate these specific risks.</li>
+<li>Geopolitical risks are classified under strategic risks. This involves the evaluation of risks associated with political instability and international relations. It also formally considers risks related to sudden changes in government policy.</li>
+<li>Changes in customer behavior are classified under strategic risks. This risk requires the ongoing analysis of changes in customer preferences or behaviors. The evaluation strictly focuses on how these shifting behaviors could impact the company's sales or market position.</li>
+<li>Brand dilution is classified under strategic risks. This requires the consistent evaluation of risks associated with the dilution of the company's overall brand value. It also mandates the development of concrete strategies to maintain brand integrity across all channels. The marketing unit is formally assigned responsibility for this risk.</li>
+<li>Intellectual property risks are classified under strategic risks. This involves the critical assessment of risks related to the protection and enforcement of the company's intellectual property rights. These rights explicitly include core business assets such as patents, trademarks, and copyrights. The legal unit is exclusively responsible for handling this risk.</li>
+<li>Customer concentration risk is classified under strategic risks. This item involves the strategic identification of risks associated with relying heavily on a disproportionately small number of customers. Such heavy reliance could severely impact the company's financial stability if those specific customers are lost. The supply chain unit is formally listed as responsible for monitoring this risk.</li>
+<li>Innovation stagnation is classified under strategic risks. This involves the vital identification of risks related to the company's ongoing ability to innovate. Specifically, it focuses on the formidable challenge of staying ahead of market competitors in a rapidly evolving business landscape. The product development unit oversees this specific strategic risk.</li>
+<li>Supply chain disruptions are classified under strategic risks. This risk involves the thorough assessment of potential operational halts related to significant disruptions in the supply chain. Such macro-level disruptions typically arise from natural disasters, major geopolitical events, or widespread supplier failures. The supply chain unit is responsible for managing this strategic risk.</li>
+<li>Digital transformation is classified under strategic risks. This item demands the robust assessment of risks related to the company's ability to successfully implement large-scale digital transformation initiatives. It also involves gauging the organizational capacity to keep pace with accelerating technological advancements. The product development unit is tasked with managing this risk.</li>
+<li>Capital allocation is classified under strategic risks. This item demands the careful evaluation of risks related to the company's critical capital allocation decisions. Furthermore, it necessitates assessing the potential impact of these financial decisions on long-term growth trajectories and overall profitability. The finance unit holds absolute responsibility for this strategic area.</li>
+<li>Innovation fatigue is classified under strategic risks. This entails the realistic evaluation of risks related to the company's ability to sustain continuous, high-level innovation over time. It specifically focuses on achieving innovation without overburdening resources or losing sight of core organizational competencies. The product development unit is explicitly responsible for managing this strategic risk.</li>
+<li>Strategic partnerships are classified under strategic risks. This item involves the comprehensive evaluation of risks strictly associated with forming and maintaining strategic partnerships across the industry. It requires careful consideration of the alignment of mutual corporate interests and any potential underlying conflicts.</li>
+<li>Cybersecurity threats are classified under strategic risks. This encompasses the strategic identification of risks related to potential cyber attacks or large-scale data breaches that could compromise sensitive information and disrupt operations. The IT unit holds formal responsibility for securing the organization against this risk. It highly relates to the ISO27001 - Information Security Management System standard and aligns with the strategic goal of digital leadership and operational excellence.</li>
+<li>Product liability is classified under strategic risks. This involves the proactive identification of risks related to the potential for severe product defects or catastrophic failures in the market. These systemic failures could ultimately lead to massive legal claims or lasting, irreversible damage to the company's overarching reputation.</li>
+<li>Global trade issues are classified under strategic risks. This item involves the identification of macro-level risks related to international trade policies, tariffs, and global trade agreements. These external, geopolitical factors could drastically affect the company's supply chain network and broader international market access.</li>
+<li>Cultural shifts are classified under strategic risks. This strategic risk demands the nuanced analysis of risks related to long-term changes in societal values, public norms, and broader cultural trends. Such profound cultural shifts could heavily dictate the perception of the company's brand and reshape its overarching market position. The marketing unit is responsible for continually monitoring this external risk.</li></ul></details>
+  </div>
+  <div class="card">
+    <h3>Cluster 2 — quality, service, issues, chain, supply, customer</h3>
+    <p class="label">10 risks</p>
+    <details><summary>Show risks</summary><ul><li>Business interruption is classified under operational risks. This risk encompasses factors that may cause disruption to the company's daily operations. Examples of such operational disruptions include power outages, natural disasters, or cyber-attacks.</li>
+<li>Supply chain disruption is classified under operational risks. This involves specific risks associated with the company's supply chain. These disruptions can manifest as delays, quality issues, or supplier bankruptcy. The supply chain unit is tasked with overseeing and mitigating this risk.</li>
+<li>IT system failure is classified under operational risks. This involves issues associated with the company's IT systems, such as hardware or software failure, data breaches, or cyber-attacks. The IT unit is formally responsible for this risk, which can be caused by hardware malfunction or degradation, software bugs or incompatibilities, unpatched security vulnerabilities, cyber-attacks such as ransomware or phishing, insider threats or human error, power outages or environmental hazards, inadequate backup and recovery processes, third-party service provider failures, network disruptions or bandwidth limitations, and failure to comply with security policies and standards. Furthermore, it relates to the ISO27001 - Information Security Management System standard and aligns with the strategic goal of digital leadership and operational excellence.</li>
+<li>Vendor reliability is classified under operational risks. This encompasses risks associated with the reliability and operational performance of external vendors or third-party service providers. Failures or lapses in this area can significantly impact the company's daily operations. The supply chain unit is responsible for closely monitoring this risk.</li>
+<li>Quality control issues are classified under operational risks. This relates to the failure to maintain product or service quality standards, which can affect customer satisfaction and overall brand reputation. The manufacturing unit oversees this risk, which can be caused by inadequate employee training, faulty equipment or technology, poor supplier quality, lack of adherence to established processes, insufficient quality inspections, unclear quality standards, communication breakdowns within teams, changes in regulatory requirements, and external environmental factors affecting production. This risk relates to the ISO9001 - Quality Management System standard and aligns with the strategic goals of digital leadership and operational excellence, as well as strengthening customer experience and brand value.</li>
+<li>Customer service issues are classified under operational risks. This encapsulates risks inherently associated with providing poor customer service. Unaddressed service issues can lead to widespread customer dissatisfaction, a direct loss of business, and long-term damage to the company's reputation.</li>
+<li>Inventory management issues are classified under operational risks. This risk covers improper inventory management practices, such as overstocking, stockouts, or unexpected inventory shrinkage. The manufacturing unit oversees this risk, which is caused by inaccurate demand forecasting, inefficient inventory tracking systems, supplier delays or disruptions, human errors in stock handling, theft or pilferage, lack of staff training, poor communication between departments, inadequate storage conditions, and failure to update inventory records timely. This heavily relates to the ISO9001 - Quality Management System standard and aligns directly with the strategic goal of digital leadership and operational excellence.</li>
+<li>Process inefficiencies are classified under operational risks. This encompasses risks associated with maintaining inefficient processes within the organization's workflow. These systemic inefficiencies can directly lead to increased overhead costs, project delays, and noticeably reduced productivity. The manufacturing unit is designated as responsible for monitoring this risk.</li>
+<li>Data integrity issues are classified under operational risks. This risk formally involves issues associated with the core accuracy, consistency, and structural reliability of organizational data. Data failures of this kind can negatively impact strategic decision-making and standard daily operations. The IT unit is responsible for overseeing and mitigating this risk.</li>
+<li>Intellectual property theft is classified under operational risks. This addresses the immense risks associated with the direct theft or ongoing infringement of the company's intellectual property. Such theft can severely impact overall competitiveness and predictably lead to costly, protracted legal disputes. The legal unit is completely responsible for managing and averting this risk.</li></ul></details>
+  </div>
+  <div class="card noise">
+    <h3>Noise</h3>
+    <p class="label">13 risks</p>
+    <details><summary>Show risks</summary><ul><li>Human error is classified under operational risks. This encompasses risks associated with human actions, such as mistakes, negligence, or a lack of training. The manufacturing unit is explicitly assigned responsibility for overseeing this risk.</li>
+<li>Negative publicity is classified under reputation risks. This item involves identifying potential sources of negative publicity. Furthermore, it requires the development of a comprehensive plan to address them. The marketing unit is responsible for managing this risk.</li>
+<li>Brand damage is classified under reputation risks. This requires assessing the potential impact of negative events on the company's brand. It also considers the broader consequences for the company's reputation. The marketing unit is responsible for monitoring and handling this risk.</li>
+<li>Social media risks are classified under reputation risks. This entails monitoring social media channels for negative comments or misinformation about the company. It also mandates that the company responds appropriately to these challenges. The marketing unit is formally responsible for managing this risk.</li>
+<li>Customer complaints are classified under reputation risks. This risk highlights the consequences of failing to develop a robust process for handling customer complaints. Additionally, it involves the risks associated with not resolving these customer issues in a timely manner.</li>
+<li>Environmental impact is classified under ESG risks. This involves assessing the company's impact on the environment, including its carbon footprint, waste management, and pollution control measures. This risk formally relates to the ISO14001 - Environmental Management System standard. It also aligns with the strategic goal of leveraging sustainability as a competitive advantage.</li>
+<li>Social responsibility is classified under ESG risks. This involves evaluating the company's commitment to social issues such as human rights, labor practices, and community engagement. Its relation to an ISO standard is recorded as "None of above / Not sure". Addressing this risk relates directly to the strategic goal of utilizing sustainability as a competitive advantage.</li>
+<li>Diversity and inclusion is classified under ESG risks. This risk requires assessing the company's efforts to promote diversity and inclusion in the workplace, including policies and practices related to hiring, promotion, and retention. The HR unit is responsible for overseeing this area. Its relation to an ISO standard is marked as "None of above / Not sure," but it firmly supports the strategic goal of sustainability as a competitive advantage.</li>
+<li>Reputational damage is classified under strategic risks. This encompasses the identification of potential risks to the company's reputation, such as negative publicity or social media backlash. Furthermore, it necessitates the development of reliable strategies to mitigate or manage these identified risks.</li>
+<li>Data privacy violations are classified under regulatory risks. This addresses the risk of violating local or international data privacy laws and regulations. Such violations can lead to severe reputational damage and legal consequences. The IT unit holds responsibility for managing and mitigating this risk.</li>
+<li>Sustainability risks are classified under strategic risks. This entails the assessment of risks associated with environmental sustainability and the company's broad impact on the environment. The ESG unit holds responsibility for overseeing this strategic risk. This relates to the ISO14001 - Environmental Management System standard and heavily supports the strategic goal of using sustainability as a competitive advantage.</li>
+<li>Labor disputes are classified under operational risks. This encompasses risks associated with disputes involving employees or organized labor unions. These labor conflicts can lead to strikes, decreased productivity, or complex legal issues. The legal unit is designated as responsible for handling this risk.</li>
+<li>Energy supply issues are classified under operational risks. This involves risks heavily associated with the steady and reliable supply of necessary energy resources. Prominent examples include sudden fuel shortages, energy price volatility, or a prolonged dependency on structurally unreliable energy sources.</li></ul></details>
+  </div>
+
+</div>
+</body>
+</html>

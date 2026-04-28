@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Config #3 — Inclus_Enterprise_Risk_Management_ERM__all — Semantic Risk Clustering</title>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f5f5; color: #222; line-height: 1.6;
+}
+a { color: #2f4f8f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #eef; border-radius: 3px; padding: 1px 5px; font-size: 0.88rem; }
+
+/* ── Nav bar ── */
+.topnav {
+  background: #2f4f8f; color: #fff; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 48px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.topnav .site-title { font-weight: 700; font-size: 1rem; color: #fff; white-space: nowrap; }
+.topnav .site-title a { color: #fff; }
+.breadcrumb { font-size: 0.82rem; color: rgba(255,255,255,0.8); }
+.breadcrumb a { color: rgba(255,255,255,0.85); }
+.breadcrumb span { color: #fff; font-weight: 600; }
+
+/* ── Container ── */
+.container { max-width: 1300px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* ── Typography ── */
+h1 { font-size: 1.7rem; margin-bottom: 6px; color: #1a1a2e; }
+h2 { font-size: 1.2rem; margin: 36px 0 14px; color: #1a1a2e;
+     border-bottom: 2px solid #ddd; padding-bottom: 6px; }
+h3 { font-size: 1rem; margin-bottom: 8px; color: #2f4f8f; }
+p  { margin-bottom: 8px; font-size: 0.95rem; }
+.meta { color: #666; font-size: 0.85rem; margin-bottom: 28px; }
+
+/* ── Cards ── */
+.card {
+  background: #ffffff; border-radius: 8px; padding: 18px 22px;
+  margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin-top: 8px;
+}
+.card-link {
+  background: #ffffff; border-radius: 8px; padding: 20px 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  border-left: 4px solid #2f4f8f;
+  display: block; transition: box-shadow 0.15s;
+}
+.card-link:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.13); text-decoration: none; }
+.card-link h3 { margin-bottom: 6px; }
+.card-link p  { font-size: 0.88rem; color: #555; margin: 0; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 4px; }
+th { background: #2f4f8f; color: #fff; text-align: left; padding: 8px 10px; }
+td { padding: 7px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* ── Details / collapsible ── */
+details { margin-bottom: 16px; }
+details > summary {
+  cursor: pointer; padding: 12px 16px; background: #ffffff;
+  border-radius: 6px; font-weight: 600; font-size: 0.95rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07); list-style: none;
+  display: flex; align-items: center; gap: 8px;
+  border-left: 4px solid #2f4f8f;
+  user-select: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▶"; font-size: 0.7rem; color: #2f4f8f; transition: transform 0.2s; }
+details[open] > summary::before { transform: rotate(90deg); }
+details > summary:hover { background: #f0f4fb; }
+.details-body { padding: 16px 4px 4px; }
+
+/* ── Button ── */
+.btn {
+  display: inline-block; background: #2f4f8f; color: #fff;
+  padding: 8px 18px; border-radius: 5px; font-size: 0.9rem; font-weight: 600;
+}
+.btn:hover { background: #1e3a6e; text-decoration: none; }
+
+/* ── Qualitative cluster cards ── */
+.card.noise { border-left: 4px solid #aaa; background: #f9f9f9; }
+.card.noise h3 { color: #777; }
+.label { font-size: 0.9rem; color: #555; margin-bottom: 10px; font-style: italic; }
+ul { padding-left: 18px; }
+li { font-size: 0.88rem; margin-bottom: 3px; }
+
+/* ── Single-column card list ── */
+.card-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.card-link--row { border-left: 4px solid #2f4f8f; }
+.card-link--row h3 { margin-bottom: 4px; }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .card-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.3rem; }
+  th, td { padding: 6px 7px; font-size: 0.82rem; }
+  .topnav { padding: 0 14px; }
+}
+
+
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="site-title"><a href="../../../index.html">Semantic Risk Clustering</a></span>
+  <span class="breadcrumb"><a href="../../../index.html">Home</a> › <a href="../../index.html">Inclus_Enterprise_Risk_Management_ERM__all</a> › <a href="../index.html">Qualitative</a> › <span>Config #3</span></span>
+</nav>
+<div class="container">
+
+<h1>Configuration #3 — Inclus_Enterprise_Risk_Management_ERM__all</h1>
+<p class="meta"><a href="../index.html">← Qualitative index</a></p>
+
+<h2>Parameters &amp; scores</h2>
+<div class="card"><table><tbody><tr><td><strong>Embedding model</strong></td><td>text-embedding-3-large</td></tr>
+<tr><td><strong>Data variant</strong></td><td>preprocessed</td></tr>
+<tr><td><strong>Algorithm</strong></td><td>hdbscan</td></tr>
+<tr><td><strong>Dim. reduction</strong></td><td>umap</td></tr>
+<tr><td><strong>Components</strong></td><td>20</td></tr>
+<tr><td><strong>Distance metric</strong></td><td>cosine</td></tr>
+<tr><td><strong>UMAP n_neighbors</strong></td><td>15</td></tr>
+<tr><td><strong>UMAP min_dist</strong></td><td>0</td></tr>
+<tr><td><strong>HDBSCAN min_cluster_size</strong></td><td>3</td></tr>
+<tr><td><strong>HDBSCAN min_samples</strong></td><td>7</td></tr>
+<tr><td><strong>Silhouette score</strong></td><td>0.8990</td></tr>
+<tr><td><strong>Davies-Bouldin score</strong></td><td>0.4032</td></tr>
+<tr><td><strong>Calinski-Harabasz score</strong></td><td>379.3049</td></tr>
+<tr><td><strong>Noise ratio</strong></td><td>0.1395</td></tr>
+<tr><td><strong>Clusters found</strong></td><td>4</td></tr>
+</tbody></table></div>
+
+<h2>Visualization</h2>
+<div class="card">
+  <p>Interactive UMAP scatter plot showing how texts are distributed across clusters. Click legend entries to hide/show clusters, double-click to isolate one, scroll to zoom.</p>
+  <p style="margin-top:10px"><a class="btn" href="visualization.html">Open scatter plot →</a></p>
+</div>
+
+<h2>Clusters</h2>
+
+  <div class="card">
+    <h3>Cluster 0 — development, software, information, scaling, involves, provider</h3>
+    <p class="label">11 risks</p>
+    <details><summary>Show risks</summary><ul><li>This vulnerability is classified as a software development and information scaling risk. The specific exposure involves cyber crime or information security breaches. A malicious actor could break in to steal and publish confidential information, resulting in a severe reputational hit for the organization. Alternatively, an attacker could destroy important operational data where backups fail, causing irretrievable data loss.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure is identified as general IT-risk, which encompasses critical software errors proceeding unnoticed without mitigation through better automated testing. It also accounts for accidental data loss caused by user or developer errors. Such incidents trigger costly retrieval times from backups or result in permanent damage if the data was not backed up properly.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure involves a prominent, larger competitor copying the main functions of the organization's software. Alternatively, the organization risks independently developing its software to be overly similar to such a competitor. This danger is highly elevated if the chosen target market and overarching strategy heavily mirror those of existing industry leaders.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure involves too many customization requirements freezing overall development. When numerous partners require highly customized features, extensive maintenance obligations inherently follow. Consequently, critical development resources are completely diverted to meet these custom requirements, halting actual strategic product development.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure is identified as service provider failure. A large-scale failure by a crucial service provider could force the organization's software offline for an extended duration. Furthermore, if a service provider ceases operations entirely, the organization would be forced to scramble hastily to find and transition to an alternative provider.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure is identified as user experience risk resulting in a complex, unreliable, and undesirable product. A lack of proper risk management instructions leads to poor implementation at the organizational level, preventing the software from appearing as a legitimate risk management tool. This ultimately causes inefficient, tailor-made workflows for individual clients, thoroughly degrading overall productivity.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure is identified as software development being unable to keep up with requests and improvement ideas. The sheer volume of feature ideas and development plans overwhelms existing processing capacities. Consequently, necessary new ideas and strategic improvement suggestions get permanently pushed aside due to a strict lack of developmental time.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure involves product features being released in a minimal, suboptimal state for dangerously long periods. This stems from a combination of inefficient development processes, overarching backlogs rushing releases, and excessive customer requests overriding proprietary roadmap features. Furthermore, a failure to properly identify user journeys, prioritize minimum viable product boundaries, and resource redesign phases leaves critical requirements unaddressed.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure is identified as ransomware risk. In this scenario, one or more of the organization's computers or broader technical environments are maliciously encrypted. Subsequently, the encapsulated contents are held strictly for ransom by external actors.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure involves product development failing to be guided by insights from the market or targeted customers. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as a software development and information scaling risk. The specific exposure is identified as a lack of coordination and co-design directly before significant feature releases. This dynamic fosters miscommunication and profound misunderstandings regarding project goals, customer needs, and launch readiness paradigms.</li></ul></details>
+  </div>
+  <div class="card">
+    <h3>Cluster 1 — economic, item, risks, liquidity, property, hiring</h3>
+    <p class="label">8 risks</p>
+    <details><summary>Show risks</summary><ul><li>This vulnerability is classified as an economic risk. The specific exposure is identified as billing risks. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as an economic risk. The specific exposure is identified as liquidity risk. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as an economic risk. The specific exposure is identified as property risk. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as an economic risk. The specific exposure is identified as outsourcing risks. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as an economic risk. The specific exposure is identified as hiring risks. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as an economic risk. The specific exposure is identified as finance and accounting risks. This risk manifests when accounting makes a systematic error that requires revisiting and opening up previous years' accounts. Such an event ultimately leads to severe reputation risks and significant financial strain for the organization.</li>
+<li>This vulnerability is classified as an operational risk. The specific exposure is identified as the risk of churn rate increases. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as a strategic risk. The specific exposure involves key personnel being requested for additional and prolonged military rehearsals on short notice. No additional description is currently documented for this item.</li></ul></details>
+  </div>
+  <div class="card">
+    <h3>Cluster 2 — operational, key, partner, company, internal, broader</h3>
+    <p class="label">8 risks</p>
+    <details><summary>Show risks</summary><ul><li>This vulnerability is classified as an operational risk. The specific exposure is identified as partner risk, which includes the potential loss of large partners or becoming overly dependent on a single partner's direction. Additionally, it involves the partner program lacking sufficient visibility or progressing unfavorably, which causes lost opportunities. These compounding factors could result in partner deals failing to convert into expected monthly recurring revenue.</li>
+<li>This vulnerability is classified as an operational risk. The specific exposure is identified as operation model risk. This occurs when objectives and key results, alongside internal measures, fail to cover all main activities. Consequently, this oversight leads to unbalanced organizational development.</li>
+<li>This vulnerability is classified as an operational risk. The specific exposure is identified as organization risk stemming from different teams working in isolated silos. This disjointed environment leads to misunderstandings, poor client knowledge, and ineffective communication across the company. Ultimately, teams may develop conflicting objectives, resulting in internal conflict and a broader inability to develop the product further.</li>
+<li>This vulnerability is classified as an operational risk. The specific exposure is identified as personnel competence risk. The organization faces potential failure in attracting or retaining motivated senior personnel, which limits the experience necessary for company growth. Furthermore, a lack of targeted training in key areas may lead to outdated or altogether insufficient expertise among the staff.</li>
+<li>This vulnerability is classified as an operational risk. The specific exposure is identified as key personnel risk, driven by insufficient resource levels that force inappropriate divisions of labor, such as managers focusing on client details rather than broader business management. This overextension prevents the achievement of a competitive advantage and generates health risks due to excessive stress among the staff. If these health risks manifest in key personnel like function heads or the CEO, company development could grind to a halt or leave the organization unable to fulfill its agreements.</li>
+<li>This vulnerability is classified as an operational risk. The specific exposure relates to the organization failing to simplify its sales process sufficiently. Operations are hindered by having an excessive number of stages in the sales process. Furthermore, the underlying product and billing structures remain unnecessarily complicated for effective scaling.</li>
+<li>This vulnerability is classified as an operational risk. The specific exposure is identified as an insufficient focus on customer segmentation across customer success, sales, and marketing functions. Inadequate product packaging and undefined added value per customer segment hinder efforts to achieve product-market fit. This ultimately yields a suboptimal product roadmap, wasted resources, and a severe lack of coordination between key functions.</li>
+<li>This vulnerability is classified as an operational risk. The specific exposure is identified as hypothesis-testing by marketing and sales failing to adequately steer the company's direction. This disconnect fails to guide broader organizational strategy and product development. It highlights a critical lack of internal awareness regarding what strategies actually work in the respective operational fields.</li></ul></details>
+  </div>
+  <div class="card">
+    <h3>Cluster 3 — marketing, related, insufficient, hit, resources, item</h3>
+    <p class="label">10 risks</p>
+    <details><summary>Show risks</summary><ul><li>This vulnerability is classified as a sales and marketing related risk. The specific exposure is identified as insufficient product readiness to hit the sales target. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as a sales and marketing related risk. The specific exposure is identified as insufficient sales resources and personnel to hit the sales objective. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as a sales and marketing related risk. The specific exposure is identified as an overly long sales life cycle impeding the achievement of sales objectives. Current indicators suggest that sales completion times are extending beyond initial expectations. These delays directly conflict with the timeline established in the organization's financial planning models.</li>
+<li>This vulnerability is classified as a sales and marketing related risk. The specific exposure is identified as insufficient marketing resources and personnel to hit the marketing objectives. No additional description is currently documented for this item.</li>
+<li>This vulnerability is classified as a sales and marketing related risk. The specific exposure is identified as major obstacles such as information and communication technology, privacy, or security concerns. The emergence of these significant hurdles directly prevents the organization from successfully hitting its established sales targets.</li>
+<li>This vulnerability is classified as a sales and marketing related risk. The specific exposure is identified as lacking sufficient case studies and public references. This deficit prevents successful internationalization, restricts the ability to command a higher price point, and ultimately stops the organization from hitting its sales targets.</li>
+<li>This vulnerability is classified as a sales and marketing related risk. The specific exposure is identified as an insufficient allocation of project personnel, including project managers and developers. This lack of resources severely inhibits the organization's capacity to implement larger, higher-value projects.</li>
+<li>This vulnerability is classified as a sales and marketing related risk. The specific exposure relates to the organization being unable to communicate its strategic value to new international markets. This occurs when sales and marketing materials fail to resonate with business opportunities abroad. Consequently, this misalignment leads to significant difficulties throughout the international sales process.</li>
+<li>This vulnerability is classified as a sales and marketing related risk. The specific exposure is identified as an inconsistent brand identity across organizational materials. Implementing a standardized brand book and clearly defined graphic guidelines would enable consistent materials, project a more trustworthy image, and foster a recognizable brand. Furthermore, digital content like the webpage needs to accurately reflect the narrowing market focus, particularly regarding enterprise risk management.</li>
+<li>This vulnerability is classified as a strategic risk. The specific exposure involves marketing and sales model efficiency risk. This vulnerability occurs when the organization fails to discover an appropriately economical marketing and sales model for international markets. Consequently, the customer acquisition cost remains unsustainably high.</li></ul></details>
+  </div>
+  <div class="card noise">
+    <h3>Noise</h3>
+    <p class="label">6 risks</p>
+    <details><summary>Show risks</summary><ul><li>This vulnerability is classified as an operational risk. The specific exposure is identified as health risk. This distinct scenario involves the occurrence of simultaneous health problems affecting the entirety of the staff.</li>
+<li>This vulnerability is classified as a strategic risk. The specific exposure is identified as business environment risk. The risk primarily activates if a more turbulent global environment begins to unravel politically and economically in the coming years.</li>
+<li>This vulnerability is classified as a strategic risk. The specific exposure is identified as business development risk resulting from a failure to grow in a balanced, stable manner. The organization may choose an incorrect strategic direction, waste resources on the wrong endeavors, or completely stall other developments by failing to produce a working sales pipeline. Additionally, slow decision-making, an unwillingness to invest in growth, and a failure to prioritize mass automation for international scaling severely threaten long-term goals.</li>
+<li>This vulnerability is classified as a strategic risk. The specific exposure is identified as market risk, failure of product-market fit, and failed internationalization. The organization endangers itself by selecting a saturated or overly small market rather than an appropriate underserved niche, leading to a rigid and poor product-market fit. By failing to segment clients according to specific risk management needs, the organization loses focus and makes crucial strategic errors globally.</li>
+<li>This vulnerability is classified as a strategic risk. The specific exposure is identified as regulation risk. The primary threat lies in new restrictive regulations being introduced that actively prevent the organization from conducting its routine business. Furthermore, failure to continuously comply with required risk management software standards, such as those mandated by third-party audits, introduces critical compliance liabilities.</li>
+<li>This vulnerability is classified as a strategic risk. The specific exposure is identified as reputation risk stemming from actions that cause massive reputational harm. Such harms could materialize through breaking contractual agreements, like failing to delete client data upon termination of service, or by improperly utilizing collected client data. Additionally, information security failures caused by human or technical error that result in the disclosure of non-disclosure agreement data severely compound this risk.</li></ul></details>
+  </div>
+
+</div>
+</body>
+</html>

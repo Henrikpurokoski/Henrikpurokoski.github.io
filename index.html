@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semantic Risk Clustering — Analysis Report</title>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f5f5; color: #222; line-height: 1.6;
+}
+a { color: #2f4f8f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #eef; border-radius: 3px; padding: 1px 5px; font-size: 0.88rem; }
+
+/* ── Nav bar ── */
+.topnav {
+  background: #2f4f8f; color: #fff; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 48px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.topnav .site-title { font-weight: 700; font-size: 1rem; color: #fff; white-space: nowrap; }
+.topnav .site-title a { color: #fff; }
+.breadcrumb { font-size: 0.82rem; color: rgba(255,255,255,0.8); }
+.breadcrumb a { color: rgba(255,255,255,0.85); }
+.breadcrumb span { color: #fff; font-weight: 600; }
+
+/* ── Container ── */
+.container { max-width: 1300px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* ── Typography ── */
+h1 { font-size: 1.7rem; margin-bottom: 6px; color: #1a1a2e; }
+h2 { font-size: 1.2rem; margin: 36px 0 14px; color: #1a1a2e;
+     border-bottom: 2px solid #ddd; padding-bottom: 6px; }
+h3 { font-size: 1rem; margin-bottom: 8px; color: #2f4f8f; }
+p  { margin-bottom: 8px; font-size: 0.95rem; }
+.meta { color: #666; font-size: 0.85rem; margin-bottom: 28px; }
+
+/* ── Cards ── */
+.card {
+  background: #ffffff; border-radius: 8px; padding: 18px 22px;
+  margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin-top: 8px;
+}
+.card-link {
+  background: #ffffff; border-radius: 8px; padding: 20px 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  border-left: 4px solid #2f4f8f;
+  display: block; transition: box-shadow 0.15s;
+}
+.card-link:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.13); text-decoration: none; }
+.card-link h3 { margin-bottom: 6px; }
+.card-link p  { font-size: 0.88rem; color: #555; margin: 0; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 4px; }
+th { background: #2f4f8f; color: #fff; text-align: left; padding: 8px 10px; }
+td { padding: 7px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* ── Details / collapsible ── */
+details { margin-bottom: 16px; }
+details > summary {
+  cursor: pointer; padding: 12px 16px; background: #ffffff;
+  border-radius: 6px; font-weight: 600; font-size: 0.95rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07); list-style: none;
+  display: flex; align-items: center; gap: 8px;
+  border-left: 4px solid #2f4f8f;
+  user-select: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▶"; font-size: 0.7rem; color: #2f4f8f; transition: transform 0.2s; }
+details[open] > summary::before { transform: rotate(90deg); }
+details > summary:hover { background: #f0f4fb; }
+.details-body { padding: 16px 4px 4px; }
+
+/* ── Button ── */
+.btn {
+  display: inline-block; background: #2f4f8f; color: #fff;
+  padding: 8px 18px; border-radius: 5px; font-size: 0.9rem; font-weight: 600;
+}
+.btn:hover { background: #1e3a6e; text-decoration: none; }
+
+/* ── Qualitative cluster cards ── */
+.card.noise { border-left: 4px solid #aaa; background: #f9f9f9; }
+.card.noise h3 { color: #777; }
+.label { font-size: 0.9rem; color: #555; margin-bottom: 10px; font-style: italic; }
+ul { padding-left: 18px; }
+li { font-size: 0.88rem; margin-bottom: 3px; }
+
+/* ── Single-column card list ── */
+.card-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.card-link--row { border-left: 4px solid #2f4f8f; }
+.card-link--row h3 { margin-bottom: 4px; }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .card-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.3rem; }
+  th, td { padding: 6px 7px; font-size: 0.82rem; }
+  .topnav { padding: 0 14px; }
+}
+
+
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="site-title">Semantic Risk Clustering</span>
+  <span class="breadcrumb"><span>Home</span></span>
+</nav>
+<div class="container">
+
+<h1>Semantic Risk Clustering — Analysis Report</h1>
+<p class="meta">Generated: 2026-04-28 13:02</p>
+
+<div class="card">
+  <p>This report presents the results of a large-scale grid search over text clustering configurations applied to AI risk descriptions. For each dataset, hundreds to thousands of combinations of embedding model, dimensionality reduction method, and clustering algorithm were evaluated using quantitative metrics (silhouette score, Davies-Bouldin score, Calinski-Harabasz score). The best-performing configurations were then examined qualitatively — clusters were labelled automatically using TF-IDF and the most diverse top configurations were surfaced for human review.</p>
+  <p style="margin-top:10px">Use the <strong>Datasets</strong> menu below to explore results for a specific dataset, or visit the <strong>Instructions</strong> pages for guidance on how to interpret the analyses.</p>
+</div>
+
+<h2>Datasets</h2>
+<div class="card-list">
+
+  <a class="card-link card-link--row" href="Inclus_Enterprise_Risk_Management_ERM__all/index.html">
+    <h3>Inclus_Enterprise_Risk_Management_ERM__all</h3>
+    <p>43 risks &nbsp;·&nbsp; 29,520 combinations tested</p>
+  </a>
+  <a class="card-link card-link--row" href="Inclus_mock_data/index.html">
+    <h3>Inclus_mock_data</h3>
+    <p>58 risks &nbsp;·&nbsp; 29,520 combinations tested</p>
+  </a>
+  <a class="card-link card-link--row" href="MIT_data_filtered/index.html">
+    <h3>MIT_data_filtered</h3>
+    <p>1,529 risks &nbsp;·&nbsp; 8,772 combinations tested</p>
+  </a>
+</div>
+
+<h2>Instructions</h2>
+<div class="card-list">
+
+  <a class="card-link" href="instructions/quantitative.html">
+    <h3>Quantitative analysis</h3>
+    <p>Explains each analytic produced by the grid search — boxplots, heatmaps, rank aggregation, and parameter importance — and describes what to look for in each. Also covers how the clustering quality metrics are defined and how to interpret them.</p>
+  </a>
+  <a class="card-link" href="instructions/qualitative.html">
+    <h3>Qualitative analysis</h3>
+    <p>Describes how the top configurations are selected from the grid search results, how clusters are automatically labelled using TF-IDF keywords, and how to read the cluster cards and interactive visualizations in the qualitative reports.</p>
+  </a>
+</div>
+
+</div>
+</body>
+</html>

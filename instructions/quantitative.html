@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantitative Analysis — How to Read — Semantic Risk Clustering</title>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f5f5; color: #222; line-height: 1.6;
+}
+a { color: #2f4f8f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #eef; border-radius: 3px; padding: 1px 5px; font-size: 0.88rem; }
+
+/* ── Nav bar ── */
+.topnav {
+  background: #2f4f8f; color: #fff; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 48px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.topnav .site-title { font-weight: 700; font-size: 1rem; color: #fff; white-space: nowrap; }
+.topnav .site-title a { color: #fff; }
+.breadcrumb { font-size: 0.82rem; color: rgba(255,255,255,0.8); }
+.breadcrumb a { color: rgba(255,255,255,0.85); }
+.breadcrumb span { color: #fff; font-weight: 600; }
+
+/* ── Container ── */
+.container { max-width: 1300px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* ── Typography ── */
+h1 { font-size: 1.7rem; margin-bottom: 6px; color: #1a1a2e; }
+h2 { font-size: 1.2rem; margin: 36px 0 14px; color: #1a1a2e;
+     border-bottom: 2px solid #ddd; padding-bottom: 6px; }
+h3 { font-size: 1rem; margin-bottom: 8px; color: #2f4f8f; }
+p  { margin-bottom: 8px; font-size: 0.95rem; }
+.meta { color: #666; font-size: 0.85rem; margin-bottom: 28px; }
+
+/* ── Cards ── */
+.card {
+  background: #ffffff; border-radius: 8px; padding: 18px 22px;
+  margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin-top: 8px;
+}
+.card-link {
+  background: #ffffff; border-radius: 8px; padding: 20px 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  border-left: 4px solid #2f4f8f;
+  display: block; transition: box-shadow 0.15s;
+}
+.card-link:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.13); text-decoration: none; }
+.card-link h3 { margin-bottom: 6px; }
+.card-link p  { font-size: 0.88rem; color: #555; margin: 0; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 4px; }
+th { background: #2f4f8f; color: #fff; text-align: left; padding: 8px 10px; }
+td { padding: 7px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* ── Details / collapsible ── */
+details { margin-bottom: 16px; }
+details > summary {
+  cursor: pointer; padding: 12px 16px; background: #ffffff;
+  border-radius: 6px; font-weight: 600; font-size: 0.95rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07); list-style: none;
+  display: flex; align-items: center; gap: 8px;
+  border-left: 4px solid #2f4f8f;
+  user-select: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▶"; font-size: 0.7rem; color: #2f4f8f; transition: transform 0.2s; }
+details[open] > summary::before { transform: rotate(90deg); }
+details > summary:hover { background: #f0f4fb; }
+.details-body { padding: 16px 4px 4px; }
+
+/* ── Button ── */
+.btn {
+  display: inline-block; background: #2f4f8f; color: #fff;
+  padding: 8px 18px; border-radius: 5px; font-size: 0.9rem; font-weight: 600;
+}
+.btn:hover { background: #1e3a6e; text-decoration: none; }
+
+/* ── Qualitative cluster cards ── */
+.card.noise { border-left: 4px solid #aaa; background: #f9f9f9; }
+.card.noise h3 { color: #777; }
+.label { font-size: 0.9rem; color: #555; margin-bottom: 10px; font-style: italic; }
+ul { padding-left: 18px; }
+li { font-size: 0.88rem; margin-bottom: 3px; }
+
+/* ── Single-column card list ── */
+.card-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.card-link--row { border-left: 4px solid #2f4f8f; }
+.card-link--row h3 { margin-bottom: 4px; }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .card-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.3rem; }
+  th, td { padding: 6px 7px; font-size: 0.82rem; }
+  .topnav { padding: 0 14px; }
+}
+
+
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="site-title"><a href="../index.html">Semantic Risk Clustering</a></span>
+  <span class="breadcrumb"><a href="../index.html">Home</a> › <span>Instructions: Quantitative</span></span>
+</nav>
+<div class="container">
+
+<h1>Quantitative Analysis — How to Read</h1>
+<p class="meta"><a href="../index.html">← Home</a></p>
+
+<div class="card">
+  <p>The quantitative analysis summarises the results of the grid search — hundreds to thousands of parameter combinations
+  evaluated on several clustering quality metrics. The sections below explain each chart type, what the metrics mean,
+  and what to look for when interpreting results.</p>
+</div>
+
+<h2>Metrics</h2>
+<div class="card">
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Metric</th><th>Direction</th><th>Scale</th><th>Meaning</th></tr></thead>
+    <tbody><tr><td><strong>Silhouette score</strong></td><td>higher is better</td><td>−1 to 1</td><td>Measures how well each text fits its own cluster compared to neighbouring clusters. Values above 0.3 are reasonable; above 0.5 is good.</td></tr>
+<tr><td><strong>Davies-Bouldin score</strong></td><td>lower is better</td><td>0 and up</td><td>Ratio of within-cluster scatter to between-cluster separation. Values below 1.0 are generally considered good.</td></tr>
+<tr><td><strong>Calinski-Harabasz score</strong></td><td>higher is better</td><td>0 and up</td><td>Ratio of between-cluster to within-cluster dispersion. No fixed upper bound — useful for comparing configurations against each other.</td></tr>
+<tr><td><strong>Noise ratio</strong></td><td>lower is better</td><td>0.0 to 1.0</td><td>Fraction of texts HDBSCAN could not assign to any cluster (always 0 for agglomerative). High values mean the settings are too strict.</td></tr>
+<tr><td><strong>Cluster size std</strong></td><td>lower is better</td><td>0 and up</td><td>Standard deviation of cluster sizes. Low = balanced clusters; high = one cluster dominates.</td></tr>
+<tr><td><strong>Pipeline time (s)</strong></td><td>lower is faster</td><td>≥ 0</td><td>Seconds to run dimensionality reduction and clustering for this configuration.</td></tr>
+</tbody>
+  </table>
+  </div>
+  <p style="margin-top:12px;font-size:0.88rem;color:#555">
+    No single metric tells the full story. A high silhouette score means texts are well-separated, but if noise ratio
+    is also high many texts were simply discarded. Calinski-Harabasz can be inflated by configurations with very few
+    large clusters. Use rank aggregation (which averages across all metrics) to get a balanced view.
+  </p>
+</div>
+
+<h2>Parameters</h2>
+<div class="card">
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Parameter</th><th>Meaning</th></tr></thead>
+    <tbody><tr><td><code>embedding_model</code></td><td>Model used to convert text into numerical vectors before clustering.</td></tr>
+<tr><td><code>data_variant</code></td><td>Raw original text or preprocessed version (e.g. LLM summary).</td></tr>
+<tr><td><code>reduction_method</code></td><td>Algorithm used to reduce embedding dimensions before clustering (PCA or UMAP).</td></tr>
+<tr><td><code>clustering_algorithm</code></td><td>Algorithm used to group texts into clusters (agglomerative or HDBSCAN).</td></tr>
+<tr><td><code>n_components</code></td><td>Number of dimensions kept after dimensionality reduction.</td></tr>
+<tr><td><code>distance_metric</code></td><td>How similarity between texts is measured (cosine, euclidean, or manhattan).</td></tr>
+<tr><td><code>linkage_method</code></td><td>How distances between clusters are computed in agglomerative clustering.</td></tr>
+<tr><td><code>n_clusters</code></td><td>Number of clusters requested (agglomerative only — HDBSCAN finds this automatically).</td></tr>
+<tr><td><code>min_dist</code></td><td>UMAP setting: controls how tightly texts are packed together in the layout.</td></tr>
+<tr><td><code>n_neighbors</code></td><td>UMAP setting: controls local vs. global structure in the layout.</td></tr>
+<tr><td><code>min_cluster_size</code></td><td>HDBSCAN: minimum number of texts required to form a cluster.</td></tr>
+<tr><td><code>min_samples</code></td><td>HDBSCAN: higher values make the algorithm more conservative and produce more noise.</td></tr>
+<tr><td><code>n_clusters_actual</code></td><td>Number of clusters actually found (noise excluded). Agglomerative always matches n_clusters.</td></tr>
+</tbody>
+  </table>
+  </div>
+</div>
+
+<h2>Chart types</h2>
+
+<details>
+  <summary>Boxplots</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>Shows the distribution of a quality metric for each value of a categorical parameter (e.g. algorithm = agglomerative vs hdbscan).
+  The box covers the middle 50% of values; the horizontal line inside the box is the median; dots are outliers.</p>
+  <p style="margin-top:8px">When only two groups are compared, the chart title includes a
+  <strong>p-value</strong> (statistical significance of the difference) and a
+  <strong>rank-biserial correlation (RBC)</strong> as an effect size: values near ±1 indicate a large, consistent effect;
+  values near 0 mean the two groups perform similarly.</p>
+  <p style="margin-top:8px"><strong>What to look for:</strong> groups whose boxes sit consistently higher (or lower for
+  "lower is better" metrics) with little overlap between groups.</p>
+</div>
+  </div>
+</details>
+<details>
+  <summary>Parameter Trends</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>Shows how a quality metric changes as a <em>numeric</em> parameter increases (e.g. n_clusters, n_components).
+  The solid line is the mean across all configurations sharing that value; the shaded band is ±1 standard deviation.</p>
+  <p style="margin-top:8px"><strong>What to look for:</strong> a clear peak or plateau — the value just before the metric
+  starts declining is usually a good starting point. A wide band means results vary a lot for that value, which may
+  suggest interactions with other parameters.</p>
+</div>
+  </div>
+</details>
+<details>
+  <summary>Parameter Heatmaps</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>Shows how pairs of parameters interact. Each cell shows the mean metric score for all runs that used that
+  combination of values. Darker colour = better score (for all metrics shown).</p>
+  <p style="margin-top:8px">This is useful for spotting whether certain combinations consistently work well or poorly
+  together — something that per-parameter boxplots cannot reveal. For example, UMAP + HDBSCAN might score very
+  differently to PCA + HDBSCAN even if both algorithms look comparable individually.</p>
+  <p style="margin-top:8px"><strong>What to look for:</strong> cells that are consistently dark across multiple metrics,
+  or off-diagonal hot-spots suggesting synergies between specific values.</p>
+</div>
+  </div>
+</details>
+<details>
+  <summary>Parameter Interaction Matrix</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>A symmetric heatmap where both axes list every value of every parameter, grouped by parameter.
+  Each cell shows the mean metric score for configurations that used both of those values.
+  Diagonal blocks (same parameter vs itself) are empty.
+  Tick labels are colour-coded by parameter group; a legend in the corner names each group.</p>
+  <p style="margin-top:8px">This is a compact overview of all pairwise interactions at once, complementing the
+  individual parameter heatmaps. Black divider lines separate parameter groups on each axis.</p>
+  <p style="margin-top:8px"><strong>What to look for:</strong> bright cells that stand out within a row or column —
+  these indicate a particular value that consistently works well (or poorly) when paired with the other parameter.</p>
+</div>
+  </div>
+</details>
+<details>
+  <summary>Parameter Importance</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>A random forest model is fitted to predict each metric from the parameter values.
+  Permutation importance then measures each parameter's contribution: shuffling the most important parameter
+  causes the largest drop in the model's prediction accuracy.</p>
+  <p style="margin-top:8px"><strong>What to look for:</strong> parameters with high importance are the ones most
+  worth tuning. Parameters with near-zero importance can often be fixed at any value without significantly
+  changing results.</p>
+  <p style="margin-top:8px"><em>Note: importance measures predictive contribution, not necessarily causal effect.
+  Correlated parameters may share importance.</em></p>
+</div>
+  </div>
+</details>
+
+</div>
+</body>
+</html>

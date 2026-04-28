@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inclus_mock_data — Semantic Risk Clustering</title>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f5f5; color: #222; line-height: 1.6;
+}
+a { color: #2f4f8f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #eef; border-radius: 3px; padding: 1px 5px; font-size: 0.88rem; }
+
+/* ── Nav bar ── */
+.topnav {
+  background: #2f4f8f; color: #fff; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 48px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.topnav .site-title { font-weight: 700; font-size: 1rem; color: #fff; white-space: nowrap; }
+.topnav .site-title a { color: #fff; }
+.breadcrumb { font-size: 0.82rem; color: rgba(255,255,255,0.8); }
+.breadcrumb a { color: rgba(255,255,255,0.85); }
+.breadcrumb span { color: #fff; font-weight: 600; }
+
+/* ── Container ── */
+.container { max-width: 1300px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* ── Typography ── */
+h1 { font-size: 1.7rem; margin-bottom: 6px; color: #1a1a2e; }
+h2 { font-size: 1.2rem; margin: 36px 0 14px; color: #1a1a2e;
+     border-bottom: 2px solid #ddd; padding-bottom: 6px; }
+h3 { font-size: 1rem; margin-bottom: 8px; color: #2f4f8f; }
+p  { margin-bottom: 8px; font-size: 0.95rem; }
+.meta { color: #666; font-size: 0.85rem; margin-bottom: 28px; }
+
+/* ── Cards ── */
+.card {
+  background: #ffffff; border-radius: 8px; padding: 18px 22px;
+  margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin-top: 8px;
+}
+.card-link {
+  background: #ffffff; border-radius: 8px; padding: 20px 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  border-left: 4px solid #2f4f8f;
+  display: block; transition: box-shadow 0.15s;
+}
+.card-link:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.13); text-decoration: none; }
+.card-link h3 { margin-bottom: 6px; }
+.card-link p  { font-size: 0.88rem; color: #555; margin: 0; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 4px; }
+th { background: #2f4f8f; color: #fff; text-align: left; padding: 8px 10px; }
+td { padding: 7px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* ── Details / collapsible ── */
+details { margin-bottom: 16px; }
+details > summary {
+  cursor: pointer; padding: 12px 16px; background: #ffffff;
+  border-radius: 6px; font-weight: 600; font-size: 0.95rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07); list-style: none;
+  display: flex; align-items: center; gap: 8px;
+  border-left: 4px solid #2f4f8f;
+  user-select: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▶"; font-size: 0.7rem; color: #2f4f8f; transition: transform 0.2s; }
+details[open] > summary::before { transform: rotate(90deg); }
+details > summary:hover { background: #f0f4fb; }
+.details-body { padding: 16px 4px 4px; }
+
+/* ── Button ── */
+.btn {
+  display: inline-block; background: #2f4f8f; color: #fff;
+  padding: 8px 18px; border-radius: 5px; font-size: 0.9rem; font-weight: 600;
+}
+.btn:hover { background: #1e3a6e; text-decoration: none; }
+
+/* ── Qualitative cluster cards ── */
+.card.noise { border-left: 4px solid #aaa; background: #f9f9f9; }
+.card.noise h3 { color: #777; }
+.label { font-size: 0.9rem; color: #555; margin-bottom: 10px; font-style: italic; }
+ul { padding-left: 18px; }
+li { font-size: 0.88rem; margin-bottom: 3px; }
+
+/* ── Single-column card list ── */
+.card-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.card-link--row { border-left: 4px solid #2f4f8f; }
+.card-link--row h3 { margin-bottom: 4px; }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .card-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.3rem; }
+  th, td { padding: 6px 7px; font-size: 0.82rem; }
+  .topnav { padding: 0 14px; }
+}
+
+
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="site-title"><a href="../index.html">Semantic Risk Clustering</a></span>
+  <span class="breadcrumb"><a href="../index.html">Home</a> › <span>Inclus_mock_data</span></span>
+</nav>
+<div class="container">
+
+<h1>Inclus_mock_data</h1>
+<p class="meta"><a href="../index.html">← Home</a></p>
+
+<h2>Grid run summary</h2>
+<div class="card">
+  <table>
+    <tbody>
+      
+      <tr><td>Risks</td><td>58</td></tr>
+      <tr><td>Combinations tested</td><td>29,520</td></tr>
+      <tr><td>Pipeline time (min / mean / max)</td><td>0.00s / 0.07s / 0.16s</td></tr>
+    
+    </tbody>
+  </table>
+</div>
+
+<h2>Parameters tested</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>Parameter</th><th>Values tested</th></tr></thead>
+    <tbody>
+      <tr><td>Embedding models</td><td>codefuse-ai/F2LLM-v2-1.7B, microsoft/harrier-oss-v1-0.6b, text-embedding-3-large</td></tr>
+<tr><td>Data variants</td><td>preprocessed, raw</td></tr>
+<tr><td>Reduction methods</td><td>none, pca, umap</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;PCA — components</td><td>5, 10, 20, 40</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;UMAP — components</td><td>5, 10, 20, 40</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;UMAP — min_dist</td><td>0.0, 0.3, 0.5</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;UMAP — n_neighbors</td><td>15, 25, 35</td></tr>
+<tr><td>Clustering algorithms</td><td>agglomerative, hdbscan</td></tr>
+<tr><td>Distance metrics</td><td>cosine, euclidean, manhattan</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;Agglomerative — n_clusters</td><td>2, 3, 4, 5, 6, 7</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;Agglomerative — linkage</td><td>average, complete, single, ward</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;HDBSCAN — min_cluster_size</td><td>3, 5, 7, 10</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;HDBSCAN — min_samples</td><td>1, 3, 5, 7, 10</td></tr>
+
+    </tbody>
+  </table>
+</div>
+
+<h2>Analysis</h2>
+<div class="card-list">
+  <a class="card-link card-link--row" href="qualitative/index.html">
+    <h3>Qualitative analysis</h3>
+    <p>Top diverse configurations with cluster cards and interactive UMAP visualizations.</p>
+  </a>
+  <a class="card-link card-link--row" href="quantitative/index.html">
+    <h3>Quantitative analysis</h3>
+    <p>Boxplots, heatmaps, rank aggregation, and parameter importance charts for all 29,520 combinations.</p>
+  </a>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qualitative Analysis — How to Read — Semantic Risk Clustering</title>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f5f5; color: #222; line-height: 1.6;
+}
+a { color: #2f4f8f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { background: #eef; border-radius: 3px; padding: 1px 5px; font-size: 0.88rem; }
+
+/* ── Nav bar ── */
+.topnav {
+  background: #2f4f8f; color: #fff; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 48px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+}
+.topnav .site-title { font-weight: 700; font-size: 1rem; color: #fff; white-space: nowrap; }
+.topnav .site-title a { color: #fff; }
+.breadcrumb { font-size: 0.82rem; color: rgba(255,255,255,0.8); }
+.breadcrumb a { color: rgba(255,255,255,0.85); }
+.breadcrumb span { color: #fff; font-weight: 600; }
+
+/* ── Container ── */
+.container { max-width: 1300px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* ── Typography ── */
+h1 { font-size: 1.7rem; margin-bottom: 6px; color: #1a1a2e; }
+h2 { font-size: 1.2rem; margin: 36px 0 14px; color: #1a1a2e;
+     border-bottom: 2px solid #ddd; padding-bottom: 6px; }
+h3 { font-size: 1rem; margin-bottom: 8px; color: #2f4f8f; }
+p  { margin-bottom: 8px; font-size: 0.95rem; }
+.meta { color: #666; font-size: 0.85rem; margin-bottom: 28px; }
+
+/* ── Cards ── */
+.card {
+  background: #ffffff; border-radius: 8px; padding: 18px 22px;
+  margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; margin-top: 8px;
+}
+.card-link {
+  background: #ffffff; border-radius: 8px; padding: 20px 22px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  border-left: 4px solid #2f4f8f;
+  display: block; transition: box-shadow 0.15s;
+}
+.card-link:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.13); text-decoration: none; }
+.card-link h3 { margin-bottom: 6px; }
+.card-link p  { font-size: 0.88rem; color: #555; margin: 0; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 4px; }
+th { background: #2f4f8f; color: #fff; text-align: left; padding: 8px 10px; }
+td { padding: 7px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #fafafa; }
+
+/* ── Details / collapsible ── */
+details { margin-bottom: 16px; }
+details > summary {
+  cursor: pointer; padding: 12px 16px; background: #ffffff;
+  border-radius: 6px; font-weight: 600; font-size: 0.95rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07); list-style: none;
+  display: flex; align-items: center; gap: 8px;
+  border-left: 4px solid #2f4f8f;
+  user-select: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▶"; font-size: 0.7rem; color: #2f4f8f; transition: transform 0.2s; }
+details[open] > summary::before { transform: rotate(90deg); }
+details > summary:hover { background: #f0f4fb; }
+.details-body { padding: 16px 4px 4px; }
+
+/* ── Button ── */
+.btn {
+  display: inline-block; background: #2f4f8f; color: #fff;
+  padding: 8px 18px; border-radius: 5px; font-size: 0.9rem; font-weight: 600;
+}
+.btn:hover { background: #1e3a6e; text-decoration: none; }
+
+/* ── Qualitative cluster cards ── */
+.card.noise { border-left: 4px solid #aaa; background: #f9f9f9; }
+.card.noise h3 { color: #777; }
+.label { font-size: 0.9rem; color: #555; margin-bottom: 10px; font-style: italic; }
+ul { padding-left: 18px; }
+li { font-size: 0.88rem; margin-bottom: 3px; }
+
+/* ── Single-column card list ── */
+.card-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.card-link--row { border-left: 4px solid #2f4f8f; }
+.card-link--row h3 { margin-bottom: 4px; }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .card-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 1.3rem; }
+  th, td { padding: 6px 7px; font-size: 0.82rem; }
+  .topnav { padding: 0 14px; }
+}
+
+
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <span class="site-title"><a href="../index.html">Semantic Risk Clustering</a></span>
+  <span class="breadcrumb"><a href="../index.html">Home</a> › <span>Instructions: Qualitative</span></span>
+</nav>
+<div class="container">
+
+<h1>Qualitative Analysis — How to Read</h1>
+<p class="meta"><a href="../index.html">← Home</a></p>
+
+<div class="card">
+  <p>The qualitative analysis takes the top-performing configurations from the grid search and examines what the
+  resulting clusters actually look like — which AI risk descriptions end up together, and whether the groupings
+  make intuitive sense. This page explains how those configurations are selected, how clusters are automatically
+  labelled, and how to interpret the cluster cards and visualizations.</p>
+</div>
+
+<h2>How configurations are selected</h2>
+
+
+<details>
+  <summary>Step 1 — Score and rank</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>Every configuration in the grid search is scored on multiple clustering quality metrics (silhouette, Davies-Bouldin,
+  Calinski-Harabasz, noise ratio). Each configuration receives a rank on each metric (1 = best), and those ranks
+  are averaged into a single <strong>mean rank</strong> score. A lower mean rank means the configuration performed
+  well across all metrics, not just one.</p>
+  <p style="margin-top:8px">The top-K configurations by mean rank are selected as <em>candidates</em> for qualitative review.</p>
+</div>
+  </div>
+</details>
+
+
+<details>
+  <summary>Step 2 — ARI deduplication</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>The top-K candidates often produce very similar clustering assignments — different parameter settings can
+  lead to almost identical groupings of the risk texts. Showing ten nearly-identical reports would be
+  uninformative.</p>
+  <p style="margin-top:8px">To surface diverse perspectives, candidates are deduplicated using the
+  <strong>Adjusted Rand Index (ARI)</strong>. ARI measures how much two clusterings agree: 1.0 = identical
+  assignments, 0.0 = chance-level similarity. Starting from the best candidate, each subsequent candidate is
+  only kept if its ARI with every already-selected configuration is below a threshold (e.g. 0.7). This ensures
+  that the final set covers meaningfully different ways of organising the risk descriptions.</p>
+  <p style="margin-top:8px">The final set is called the <em>selected configurations</em> and is shown in the
+  qualitative index table for each dataset.</p>
+</div>
+  </div>
+</details>
+
+
+<details>
+  <summary>Step 3 — Cluster labelling with TF-IDF</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>Each cluster is labelled automatically using <strong>TF-IDF (Term Frequency – Inverse Document Frequency)</strong>.
+  For each cluster, TF-IDF identifies words that appear frequently <em>within</em> that cluster but rarely
+  across the other clusters — these are the words that best distinguish the cluster.</p>
+  <p style="margin-top:8px">The top-N such words are shown as keywords on each cluster card. They are not a
+  hand-crafted description; they are extracted mechanically from the text itself. Common function words
+  (stopwords) are removed before scoring.</p>
+  <p style="margin-top:8px">Keywords should be read as a <em>hint</em> about the cluster's theme.
+  For a more precise understanding, open the risk list inside the card and read a sample of the actual texts.</p>
+</div>
+  </div>
+</details>
+
+<h2>How to read a configuration report</h2>
+
+
+<details>
+  <summary>Parameters &amp; scores table</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>Shows the exact parameter settings for this configuration and its quantitative scores.
+  Use this to understand what kind of model, reduction method, and clustering algorithm produced these clusters,
+  and how good the scores were — useful context when comparing two configurations side by side.</p>
+</div>
+  </div>
+</details>
+
+
+<details>
+  <summary>Cluster cards</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>Each cluster is shown as a card. The card header shows the cluster ID and its TF-IDF label.
+  The sub-header shows the number of risk descriptions in the cluster.</p>
+  <p style="margin-top:8px">Click <strong>Show risks</strong> to expand the list of texts assigned to that cluster.
+  Reading 5–10 texts is usually enough to judge whether the cluster is coherent.</p>
+  <p style="margin-top:8px"><strong>Noise cluster</strong> (grey card, labelled "Noise") contains texts that HDBSCAN
+  could not confidently assign to any cluster. It only appears for HDBSCAN configurations, and a small noise cluster
+  is normal. A very large noise cluster suggests the <code>min_cluster_size</code> or <code>min_samples</code>
+  settings are too conservative.</p>
+</div>
+  </div>
+</details>
+
+
+<details>
+  <summary>Interactive scatter plot</summary>
+  <div class="details-body">
+    <p class="section-desc"></p>
+    <div class="card">
+  <p>Each configuration with a valid 2D UMAP projection has an interactive scatter plot. Each dot is one risk
+  description; colours correspond to clusters. The 2D layout is computed separately from the clustering —
+  the clusters are determined in the higher-dimensional space, so nearby dots in the scatter plot may occasionally
+  be in different clusters, and vice versa.</p>
+  <p style="margin-top:8px"><strong>Controls:</strong></p>
+  <ul>
+    <li>Click a cluster name in the legend to hide or show it.</li>
+    <li>Double-click a cluster name to show only that cluster.</li>
+    <li>Scroll or use the toolbar to zoom and pan.</li>
+    <li>Hover over a dot to read the risk description and cluster label.</li>
+  </ul>
+  <p style="margin-top:8px">Well-separated blobs of a single colour indicate that the clustering is geometrically
+  coherent in 2D as well. Mixed or overlapping colour regions suggest the clusters were better separated in the
+  higher-dimensional space used for clustering.</p>
+</div>
+  </div>
+</details>
+
+</div>
+</body>
+</html>
